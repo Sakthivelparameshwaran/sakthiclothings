@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saree Collection — Sakthi Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --crimson: #8B1A1A;
+  --deep-gold: #B8860B;
+  --light-gold: #D4AF37;
+  --ivory: #FAF6EF;
+  --cream: #F2EAD8;
+  --charcoal: #2C2C2C;
+  --warm-brown: #5C3D2E;
+  --silk-white: #FFFDF8;
+  --sidebar: 280px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--ivory); color:var(--charcoal); font-family:'Josefin Sans',sans-serif; font-weight:300; letter-spacing:.04em; overflow-x:hidden; }
+
+/* ── TOP BAR ── */
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:60px; background:rgba(250,246,239,.96); backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(212,175,55,.2);
+  display:flex; align-items:center; justify-content:space-between; padding:0 2rem; gap:1rem;
+}
+.topbar-logo { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:400; color:var(--crimson); text-decoration:none; letter-spacing:.1em; white-space:nowrap; }
+.topbar-logo span { font-family:'Josefin Sans',sans-serif; font-size:.45rem; letter-spacing:.4em; color:var(--deep-gold); display:block; text-transform:uppercase; }
+.topbar-back { font-size:.58rem; letter-spacing:.25em; text-transform:uppercase; color:var(--warm-brown); text-decoration:none; transition:color .2s; }
+.topbar-back:hover { color:var(--crimson); }
+.topbar-right { display:flex; align-items:center; gap:1.5rem; }
+.topbar-count { font-size:.6rem; letter-spacing:.15em; color:#aaa; }
+.topbar-count strong { color:var(--crimson); font-weight:400; }
+.topbar-wa {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.5rem 1.2rem; background:#25D366; color:white;
+  font-size:.55rem; letter-spacing:.2em; text-transform:uppercase;
+  text-decoration:none; font-family:'Josefin Sans',sans-serif; transition:background .3s; white-space:nowrap;
+}
+.topbar-wa:hover { background:#1DA851; }
+.topbar-wa svg { width:14px; height:14px; fill:white; flex-shrink:0; }
+
+/* ── LAYOUT ── */
+.layout { display:flex; padding-top:60px; min-height:100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width:var(--sidebar); flex-shrink:0;
+  background:white; border-right:1px solid var(--cream);
+  position:sticky; top:60px; height:calc(100vh - 60px);
+  overflow-y:auto; padding:2rem 1.5rem;
+  scrollbar-width:thin; scrollbar-color:var(--cream) transparent;
+}
+.sidebar-section { margin-bottom:2.5rem; }
+.sidebar-title { font-size:.55rem; letter-spacing:.35em; text-transform:uppercase; color:var(--deep-gold); margin-bottom:1rem; padding-bottom:.5rem; border-bottom:1px solid var(--cream); }
+
+/* Search */
+.search-wrap { position:relative; margin-bottom:1.5rem; }
+.search-wrap input {
+  width:100%; padding:.7rem .9rem .7rem 2.4rem;
+  border:1px solid var(--cream); background:var(--ivory);
+  font-family:'Josefin Sans',sans-serif; font-size:.72rem;
+  color:var(--charcoal); letter-spacing:.04em; outline:none; transition:border-color .3s;
+}
+.search-wrap input:focus { border-color:var(--light-gold); }
+.search-wrap::before { content:'🔍'; position:absolute; left:.75rem; top:50%; transform:translateY(-50%); font-size:.7rem; pointer-events:none; }
+
+/* Category filter */
+.cat-list { list-style:none; }
+.cat-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.55rem .7rem; cursor:pointer; border-radius:2px;
+  font-size:.68rem; letter-spacing:.06em; color:var(--warm-brown);
+  transition:all .2s; margin-bottom:.2rem;
+}
+.cat-item:hover { background:var(--ivory); color:var(--crimson); }
+.cat-item.active { background:var(--crimson); color:white; }
+.cat-item.active .cat-badge { background:rgba(255,255,255,.2); color:white; }
+.cat-badge { font-size:.52rem; padding:.15rem .5rem; background:var(--cream); color:#aaa; border-radius:20px; }
+
+/* Price filter */
+.price-range { display:flex; gap:.5rem; align-items:center; }
+.price-input {
+  flex:1; padding:.55rem .7rem;
+  border:1px solid var(--cream); background:var(--ivory);
+  font-family:'Josefin Sans',sans-serif; font-size:.7rem;
+  color:var(--charcoal); outline:none; transition:border-color .3s;
+}
+.price-input:focus { border-color:var(--light-gold); }
+.price-sep { font-size:.7rem; color:#ccc; }
+
+/* Sort */
+.sort-select {
+  width:100%; padding:.65rem .8rem;
+  border:1px solid var(--cream); background:var(--ivory);
+  font-family:'Josefin Sans',sans-serif; font-size:.7rem;
+  color:var(--charcoal); outline:none; cursor:pointer;
+}
+
+/* Badge filter */
+.badge-checks { display:flex; flex-direction:column; gap:.5rem; }
+.badge-check { display:flex; align-items:center; gap:.6rem; cursor:pointer; font-size:.68rem; color:var(--warm-brown); }
+.badge-check input { accent-color:var(--crimson); width:13px; height:13px; cursor:pointer; }
+
+/* Upload area */
+.upload-zone {
+  border:2px dashed var(--light-gold); background:rgba(212,175,55,.03);
+  padding:1.5rem 1rem; text-align:center; cursor:pointer;
+  transition:all .3s; border-radius:2px;
+}
+.upload-zone:hover, .upload-zone.drag-over { background:rgba(212,175,55,.08); border-color:var(--deep-gold); }
+.upload-zone input { display:none; }
+.upload-icon { font-size:1.8rem; margin-bottom:.5rem; }
+.upload-label { font-size:.62rem; color:var(--warm-brown); letter-spacing:.06em; line-height:1.6; }
+.upload-label strong { color:var(--crimson); display:block; font-weight:400; }
+.upload-progress { margin-top:1rem; display:none; }
+.upload-progress-bar { height:3px; background:var(--cream); border-radius:2px; overflow:hidden; }
+.upload-progress-fill { height:100%; background:var(--light-gold); transition:width .3s; width:0%; }
+.upload-progress-text { font-size:.58rem; color:#aaa; margin-top:.4rem; text-align:center; }
+
+/* Uploaded thumbnails */
+.uploaded-list { margin-top:1rem; max-height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:.4rem; }
+.uploaded-item { display:flex; align-items:center; gap:.6rem; padding:.4rem; background:var(--ivory); font-size:.62rem; color:var(--warm-brown); }
+.uploaded-item img { width:32px; height:40px; object-fit:cover; flex-shrink:0; }
+.uploaded-item-name { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.uploaded-item-del { background:none; border:none; color:#ddd; cursor:pointer; font-size:.8rem; transition:color .2s; }
+.uploaded-item-del:hover { color:var(--crimson); }
+
+/* Stats */
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+.stat-box { background:var(--ivory); padding:.8rem; text-align:center; }
+.stat-num2 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:300; color:var(--crimson); line-height:1; }
+.stat-lbl { font-size:.52rem; letter-spacing:.15em; text-transform:uppercase; color:#aaa; margin-top:.2rem; }
+
+/* Clear btn */
+.clear-btn { width:100%; padding:.6rem; border:1px solid var(--cream); background:none; font-family:'Josefin Sans',sans-serif; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:#aaa; cursor:pointer; transition:all .3s; margin-top:.5rem; }
+.clear-btn:hover { border-color:var(--crimson); color:var(--crimson); }
+
+/* ── MAIN CONTENT ── */
+.main { flex:1; min-width:0; padding:2rem; }
+
+/* Page header */
+.page-header { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+.page-header h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3vw,2.8rem); font-weight:400; color:var(--warm-brown); line-height:1; }
+.page-header p { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--deep-gold); margin-bottom:.3rem; }
+.view-toggles { display:flex; gap:.4rem; }
+.view-btn { width:34px; height:34px; border:1px solid var(--cream); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.9rem; transition:all .2s; }
+.view-btn.active { background:var(--crimson); border-color:var(--crimson); color:white; }
+
+/* Active filters strip */
+.active-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; min-height:0; }
+.active-filter-tag { display:flex; align-items:center; gap:.4rem; padding:.3rem .8rem; background:rgba(139,26,26,.08); border:1px solid rgba(139,26,26,.2); font-size:.58rem; letter-spacing:.15em; color:var(--crimson); }
+.active-filter-tag button { background:none; border:none; color:var(--crimson); cursor:pointer; font-size:.8rem; line-height:1; padding:0; }
+
+/* Grid views */
+.gallery-grid { display:grid; gap:1.2rem; }
+.gallery-grid.view-4 { grid-template-columns:repeat(4,1fr); }
+.gallery-grid.view-5 { grid-template-columns:repeat(5,1fr); }
+.gallery-grid.view-6 { grid-template-columns:repeat(6,1fr); }
+.gallery-grid.view-3 { grid-template-columns:repeat(3,1fr); }
+.gallery-grid.view-list { grid-template-columns:1fr; gap:.6rem; }
+
+/* Grid card */
+.g-card { position:relative; overflow:hidden; cursor:pointer; background:var(--cream); aspect-ratio:3/4; transition:transform .3s, box-shadow .3s; }
+.g-card:hover { transform:translateY(-4px); box-shadow:0 14px 40px rgba(0,0,0,.12); }
+.g-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s; }
+.g-card:hover img { transform:scale(1.06); }
+.g-card-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; background:linear-gradient(135deg,var(--cream),#e8d0b8); }
+.g-card-ph-num { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:rgba(139,26,26,.2); }
+.g-card-ph-name { font-size:.55rem; letter-spacing:.15em; text-transform:uppercase; color:rgba(92,61,46,.5); text-align:center; padding:0 .5rem; }
+.g-card-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(30,10,5,.88) 0%,transparent 50%); opacity:0; transition:opacity .3s; display:flex; flex-direction:column; justify-content:flex-end; padding:1rem; }
+.g-card:hover .g-card-overlay { opacity:1; }
+.g-card-name { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:400; color:white; line-height:1.2; margin-bottom:.15rem; }
+.g-card-price { font-size:.62rem; color:var(--light-gold); letter-spacing:.12em; margin-bottom:.5rem; }
+.g-card-actions { display:flex; gap:.4rem; }
+.g-act-btn { flex:1; padding:.4rem .2rem; border:none; cursor:pointer; font-family:'Josefin Sans',sans-serif; font-size:.48rem; letter-spacing:.18em; text-transform:uppercase; transition:all .2s; }
+.g-act-view { background:rgba(255,255,255,.12); color:white; border:1px solid rgba(255,255,255,.25); }
+.g-act-view:hover { background:white; color:var(--charcoal); }
+.g-act-wa { background:#25D366; color:white; }
+.g-act-wa:hover { background:#1DA851; }
+
+.g-card-badge { position:absolute; top:.6rem; left:.6rem; font-size:.45rem; letter-spacing:.18em; text-transform:uppercase; padding:.22rem .55rem; background:var(--crimson); color:white; z-index:2; }
+.g-card-badge.gold { background:var(--deep-gold); }
+.g-card-badge.brown { background:var(--warm-brown); }
+.g-card-badge.new { background:#2C7A4B; }
+
+/* List card */
+.gallery-grid.view-list .g-card { aspect-ratio:unset; display:flex; flex-direction:row; height:110px; }
+.gallery-grid.view-list .g-card img { width:80px; height:110px; flex-shrink:0; }
+.gallery-grid.view-list .g-card-placeholder { width:80px; height:110px; flex-shrink:0; }
+.gallery-grid.view-list .g-card-overlay { position:relative; opacity:1; background:none; flex:1; display:flex; flex-direction:row; align-items:center; padding:.8rem 1.2rem; gap:1rem; justify-content:space-between; }
+.gallery-grid.view-list .g-card-name { font-size:1rem; color:var(--warm-brown); }
+.gallery-grid.view-list .g-card-price { color:var(--crimson); }
+.gallery-grid.view-list .g-card-actions { flex-shrink:0; }
+.gallery-grid.view-list .g-act-view { background:white; border:1px solid var(--cream); color:var(--charcoal); }
+.gallery-grid.view-list .g-act-view:hover { border-color:var(--crimson); color:var(--crimson); }
+
+/* Pagination */
+.pagination { display:flex; align-items:center; justify-content:center; gap:.5rem; margin-top:3rem; flex-wrap:wrap; }
+.page-btn {
+  width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--cream); background:white; cursor:pointer;
+  font-family:'Josefin Sans',sans-serif; font-size:.65rem; letter-spacing:.1em; color:var(--warm-brown);
+  transition:all .2s;
+}
+.page-btn:hover { border-color:var(--crimson); color:var(--crimson); }
+.page-btn.active { background:var(--crimson); border-color:var(--crimson); color:white; }
+.page-btn.disabled { opacity:.3; cursor:default; pointer-events:none; }
+.page-btn.wide { width:auto; padding:0 1rem; }
+.page-dots { font-size:.8rem; color:#ccc; padding:0 .3rem; }
+
+/* Load info */
+.load-info { text-align:center; font-size:.6rem; letter-spacing:.15em; color:#bbb; margin-top:.8rem; }
+.load-bar { width:240px; height:2px; background:var(--cream); margin:.5rem auto 0; border-radius:2px; overflow:hidden; }
+.load-bar-fill { height:100%; background:var(--light-gold); transition:width .4s; }
+
+/* Empty */
+.empty-state { text-align:center; padding:6rem 2rem; }
+.empty-state-icon { font-size:4rem; opacity:.15; margin-bottom:1.5rem; }
+.empty-state h3 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:#ccc; margin-bottom:.5rem; }
+.empty-state p { font-size:.7rem; color:#bbb; letter-spacing:.06em; }
+
+/* ── LIGHTBOX ── */
+.lb { position:fixed; inset:0; z-index:999; background:rgba(12,5,2,.97); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .35s; }
+.lb.open { opacity:1; pointer-events:all; }
+.lb-wrap { display:flex; max-width:1100px; width:100%; gap:0; position:relative; max-height:92vh; }
+.lb-img-col { flex:1; display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; }
+.lb-img-col img { max-height:88vh; max-width:100%; object-fit:contain; display:block; }
+.lb-img-placeholder { width:340px; aspect-ratio:3/4; max-height:88vh; background:linear-gradient(135deg,#2a1208,#3a1e10); display:flex; align-items:center; justify-content:center; }
+.lb-info { width:300px; flex-shrink:0; background:rgba(255,253,248,.04); border-left:1px solid rgba(212,175,55,.15); display:flex; flex-direction:column; padding:2.5rem 2rem; gap:1rem; overflow-y:auto; }
+.lb-id { font-size:.52rem; letter-spacing:.3em; text-transform:uppercase; color:rgba(212,175,55,.4); }
+.lb-name { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--silk-white); line-height:1.05; }
+.lb-sub { font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:var(--light-gold); }
+.lb-price { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:var(--light-gold); }
+.lb-divider { height:1px; background:rgba(212,175,55,.12); }
+.lb-desc { font-size:.7rem; color:rgba(250,246,239,.45); line-height:1.9; letter-spacing:.04em; }
+.lb-meta { display:flex; flex-direction:column; gap:.5rem; }
+.lb-meta-row { display:flex; justify-content:space-between; font-size:.62rem; }
+.lb-meta-label { color:rgba(250,246,239,.3); letter-spacing:.1em; }
+.lb-meta-val { color:rgba(250,246,239,.7); }
+.lb-wa { display:flex; align-items:center; justify-content:center; gap:.6rem; padding:1rem; background:#25D366; color:white; border:none; cursor:pointer; font-family:'Josefin Sans',sans-serif; font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; transition:background .3s; margin-top:auto; }
+.lb-wa:hover { background:#1DA851; }
+.lb-wa svg { width:16px; height:16px; fill:white; }
+.lb-close { position:absolute; top:-.5rem; right:.5rem; background:none; border:none; color:rgba(255,255,255,.3); font-size:1.8rem; cursor:pointer; line-height:1; transition:color .2s; z-index:10; }
+.lb-close:hover { color:white; }
+.lb-prev,.lb-next { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:white; width:46px; height:46px; font-size:1.4rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; z-index:10; }
+.lb-prev:hover,.lb-next:hover { background:rgba(255,255,255,.15); }
+.lb-prev { left:-60px; }
+.lb-next { right:-60px; }
+.lb-counter { position:absolute; bottom:-1.8rem; left:50%; transform:translateX(-50%); font-size:.55rem; color:rgba(255,255,255,.25); letter-spacing:.2em; white-space:nowrap; }
+.lb-thumbs { position:absolute; bottom:-4.5rem; left:0; right:0; display:flex; gap:.4rem; justify-content:center; overflow:hidden; }
+.lb-thumb { width:36px; height:48px; object-fit:cover; cursor:pointer; opacity:.4; border:1px solid transparent; transition:all .2s; flex-shrink:0; }
+.lb-thumb.active,.lb-thumb:hover { opacity:1; border-color:var(--light-gold); }
+
+/* ── ADD SAREE MODAL ── */
+.add-modal { position:fixed; inset:0; z-index:500; background:rgba(44,44,44,.6); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .3s; }
+.add-modal.open { opacity:1; pointer-events:all; }
+.add-modal-box { background:var(--silk-white); width:100%; max-width:560px; max-height:90vh; overflow-y:auto; padding:2.5rem; }
+.add-modal-title { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:400; color:var(--warm-brown); margin-bottom:2rem; }
+.form-row2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-field2 { margin-bottom:1.2rem; }
+.form-field2 label { display:block; font-size:.55rem; letter-spacing:.3em; text-transform:uppercase; color:var(--deep-gold); margin-bottom:.4rem; }
+.form-field2 input,.form-field2 select,.form-field2 textarea {
+  width:100%; padding:.75rem .9rem;
+  border:1px solid var(--cream); background:white;
+  font-family:'Josefin Sans',sans-serif; font-size:.75rem; color:var(--charcoal); outline:none; transition:border-color .3s; letter-spacing:.04em;
+}
+.form-field2 input:focus,.form-field2 select:focus,.form-field2 textarea:focus { border-color:var(--light-gold); }
+.form-field2 textarea { resize:vertical; }
+.preview-img-wrap { width:100%; aspect-ratio:3/4; max-height:200px; background:var(--cream); display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:1rem; }
+.preview-img-wrap img { width:100%; height:100%; object-fit:cover; display:none; }
+.preview-placeholder { font-size:.65rem; color:#ccc; letter-spacing:.1em; }
+.add-modal-btns { display:flex; gap:1rem; margin-top:1.5rem; }
+.btn-save { flex:1; padding:1rem; background:var(--crimson); color:white; border:none; font-family:'Josefin Sans',sans-serif; font-size:.62rem; letter-spacing:.25em; text-transform:uppercase; cursor:pointer; transition:background .3s; }
+.btn-save:hover { background:var(--warm-brown); }
+.btn-cancel2 { padding:1rem 1.5rem; border:1px solid var(--cream); background:none; font-family:'Josefin Sans',sans-serif; font-size:.62rem; letter-spacing:.25em; text-transform:uppercase; color:#aaa; cursor:pointer; transition:all .3s; }
+.btn-cancel2:hover { border-color:var(--crimson); color:var(--crimson); }
+
+/* ── FAB ── */
+.fab { position:fixed; bottom:2rem; right:2rem; z-index:300; display:flex; flex-direction:column; gap:.7rem; align-items:flex-end; }
+.fab-main { width:56px; height:56px; background:var(--crimson); color:white; border:none; border-radius:50%; font-size:1.5rem; cursor:pointer; box-shadow:0 6px 24px rgba(139,26,26,.35); transition:all .3s; display:flex; align-items:center; justify-content:center; }
+.fab-main:hover { background:var(--warm-brown); transform:scale(1.08); }
+.fab-wa { width:48px; height:48px; background:#25D366; color:white; border:none; border-radius:50%; font-size:1.2rem; cursor:pointer; box-shadow:0 4px 18px rgba(37,211,102,.3); display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all .3s; }
+.fab-wa:hover { background:#1DA851; transform:scale(1.08); }
+.fab-wa svg { width:22px; height:22px; fill:white; }
+.fab-label { font-size:.52rem; letter-spacing:.15em; text-transform:uppercase; color:#aaa; white-space:nowrap; text-align:right; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  .sidebar { display:none; }
+  .gallery-grid.view-4,.gallery-grid.view-5,.gallery-grid.view-6 { grid-template-columns:repeat(3,1fr); }
+  .lb-wrap { flex-direction:column; }
+  .lb-info { width:100%; border-left:none; border-top:1px solid rgba(212,175,55,.15); }
+  .lb-prev { left:0; } .lb-next { right:0; }
+  .form-row2 { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .gallery-grid.view-4,.gallery-grid.view-5,.gallery-grid.view-6,.gallery-grid.view-3 { grid-template-columns:repeat(2,1fr); }
+  .topbar-right .topbar-count { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="topbar-logo" href="index.html">Sakthi Clothing<span>Saree Collection</span></a>
+  <div class="topbar-right">
+    <span class="topbar-count">Showing <strong id="topCount">0</strong> of <strong id="topTotal">0</strong></span>
+    <a class="topbar-back" href="index.html">← Back to Home</a>
+    <a class="topbar-wa" href="https://wa.me/919999999999?text=Hi%20Sakthi%20Clothing!%20I%20want%20to%20order%20a%20saree." target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Order on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- SEARCH -->
+    <div class="sidebar-section">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search sarees…" oninput="applyAll()"/>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Category</div>
+      <ul class="cat-list" id="catList">
+        <li class="cat-item active" data-cat="all" onclick="setCat('all',this)">
+          All Sarees <span class="cat-badge" id="cnt-all">0</span>
+        </li>
+        <li class="cat-item" data-cat="kanjivaram" onclick="setCat('kanjivaram',this)">
+          Kanjivaram Silk <span class="cat-badge" id="cnt-kanjivaram">0</span>
+        </li>
+        <li class="cat-item" data-cat="cotton" onclick="setCat('cotton',this)">
+          Cotton Handloom <span class="cat-badge" id="cnt-cotton">0</span>
+        </li>
+        <li class="cat-item" data-cat="bridal" onclick="setCat('bridal',this)">
+          Bridal <span class="cat-badge" id="cnt-bridal">0</span>
+        </li>
+        <li class="cat-item" data-cat="festive" onclick="setCat('festive',this)">
+          Festive Wear <span class="cat-badge" id="cnt-festive">0</span>
+        </li>
+        <li class="cat-item" data-cat="casual" onclick="setCat('casual',this)">
+          Casual Wear <span class="cat-badge" id="cnt-casual">0</span>
+        </li>
+        <li class="cat-item" data-cat="printed" onclick="setCat('printed',this)">
+          Printed <span class="cat-badge" id="cnt-printed">0</span>
+        </li>
+        <li class="cat-item" data-cat="salwar" onclick="setCat('salwar',this)">
+          Salwar Suits <span class="cat-badge" id="cnt-salwar">0</span>
+        </li>
+        <li class="cat-item" data-cat="banarasi" onclick="setCat('banarasi',this)">
+          Banarasi <span class="cat-badge" id="cnt-banarasi">0</span>
+        </li>
+        <li class="cat-item" data-cat="tussar" onclick="setCat('tussar',this)">
+          Tussar Silk <span class="cat-badge" id="cnt-tussar">0</span>
+        </li>
+        <li class="cat-item" data-cat="chiffon" onclick="setCat('chiffon',this)">
+          Chiffon / Georgette <span class="cat-badge" id="cnt-chiffon">0</span>
+        </li>
+        <li class="cat-item" data-cat="linen" onclick="setCat('linen',this)">
+          Linen <span class="cat-badge" id="cnt-linen">0</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- PRICE RANGE -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Price Range (₹)</div>
+      <div class="price-range">
+        <input class="price-input" type="number" id="priceMin" placeholder="Min" oninput="applyAll()"/>
+        <span class="price-sep">–</span>
+        <input class="price-input" type="number" id="priceMax" placeholder="Max" oninput="applyAll()"/>
+      </div>
+    </div>
+
+    <!-- SORT -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Sort By</div>
+      <select class="sort-select" id="sortSel" onchange="applyAll()">
+        <option value="default">Default Order</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A – Z</option>
+        <option value="name-desc">Name: Z – A</option>
+        <option value="newest">Newest Added</option>
+      </select>
+    </div>
+
+    <!-- BADGE FILTER -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Filter By</div>
+      <div class="badge-checks">
+        <label class="badge-check"><input type="checkbox" id="chkNew" onchange="applyAll()"/> New Arrivals</label>
+        <label class="badge-check"><input type="checkbox" id="chkBest" onchange="applyAll()"/> Bestsellers</label>
+        <label class="badge-check"><input type="checkbox" id="chkBridal" onchange="applyAll()"/> Bridal Collection</label>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Collection Stats</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num2" id="statTotal">0</div><div class="stat-lbl">Total</div></div>
+        <div class="stat-box"><div class="stat-num2" id="statFiltered">0</div><div class="stat-lbl">Shown</div></div>
+        <div class="stat-box"><div class="stat-num2" id="statCats">12</div><div class="stat-lbl">Categories</div></div>
+        <div class="stat-box"><div class="stat-num2" id="statPages">0</div><div class="stat-lbl">Pages</div></div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="sidebar-section">
+      <div class="sidebar-title">Add Photos</div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="handleFiles(this.files)"/>
+        <div class="upload-icon">📷</div>
+        <div class="upload-label"><strong>Click or drag photos here</strong>Select multiple photos at once<br/>JPG, PNG, WEBP supported</div>
+        <div class="upload-progress" id="uploadProgress">
+          <div class="upload-progress-bar"><div class="upload-progress-fill" id="uploadFill"></div></div>
+          <div class="upload-progress-text" id="uploadText"></div>
+        </div>
+      </div>
+      <div class="uploaded-list" id="uploadedList"></div>
+    </div>
+
+    <button class="clear-btn" onclick="clearAll()">✕ Clear All Filters</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <p>Sakthi Clothing — Full Collection</p>
+        <h1>Our Sarees</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <button class="btn-save" style="padding:.6rem 1.4rem;font-size:.55rem;" onclick="openAddModal()">+ Add Saree</button>
+        <div class="view-toggles">
+          <button class="view-btn" title="3 columns" onclick="setView(3,this)">⊞</button>
+          <button class="view-btn active" title="4 columns" onclick="setView(4,this)">⊟</button>
+          <button class="view-btn" title="5 columns" onclick="setView(5,this)">≡≡</button>
+          <button class="view-btn" title="List view" onclick="setView('list',this)">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE FILTER TAGS -->
+    <div class="active-filters" id="activeFilters"></div>
+
+    <!-- GRID -->
+    <div class="gallery-grid view-4" id="galleryGrid"></div>
+
+    <!-- EMPTY -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-state-icon">🪡</div>
+      <h3>No sarees found</h3>
+      <p>Try a different search or clear the filters.</p>
+    </div>
+
+    <!-- PAGINATION -->
+    <div id="paginationWrap">
+      <div class="pagination" id="pagination"></div>
+      <div class="load-info" id="loadInfo"></div>
+      <div class="load-bar"><div class="load-bar-fill" id="loadBarFill"></div></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lb" id="lb" onclick="lbOutside(event)">
+  <div class="lb-wrap" id="lbWrap">
+    <div class="lb-img-col" id="lbImgCol"></div>
+    <div class="lb-info">
+      <div class="lb-id" id="lbId"></div>
+      <div class="lb-name" id="lbName"></div>
+      <div class="lb-sub" id="lbSub"></div>
+      <div class="lb-price" id="lbPrice"></div>
+      <div class="lb-divider"></div>
+      <div class="lb-desc" id="lbDesc"></div>
+      <div class="lb-meta" id="lbMeta"></div>
+      <div class="lb-divider"></div>
+      <button class="lb-wa" id="lbWaBtn">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Enquire on WhatsApp
+      </button>
+    </div>
+    <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+    <button class="lb-next" onclick="lbNav(1)">›</button>
+    <button class="lb-close" onclick="closeLb()">✕</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+</div>
+
+<!-- ── ADD SAREE MODAL ── -->
+<div class="add-modal" id="addModal" onclick="closeAddOutside(event)">
+  <div class="add-modal-box" id="addModalBox">
+    <div class="add-modal-title" id="addModalTitle">Add New Saree</div>
+    <div class="preview-img-wrap" id="previewWrap">
+      <img id="previewImg" src="" alt=""/>
+      <span class="preview-placeholder" id="previewPlaceholder">Photo preview</span>
+    </div>
+    <div class="form-field2">
+      <label>Photo File (from sarees/ folder)</label>
+      <input type="text" id="fImg" placeholder="sarees/001.jpg" oninput="updatePreview()"/>
+    </div>
+    <div class="form-field2">
+      <label>Or upload photo directly</label>
+      <input type="file" id="fImgUpload" accept="image/*" onchange="handleSingleUpload(this)"/>
+    </div>
+    <div class="form-row2">
+      <div class="form-field2">
+        <label>Saree Name *</label>
+        <input type="text" id="fName" placeholder="Crimson Kanjivaram"/>
+      </div>
+      <div class="form-field2">
+        <label>Subtitle</label>
+        <input type="text" id="fSub" placeholder="Pure Silk · Zari Border"/>
+      </div>
+    </div>
+    <div class="form-row2">
+      <div class="form-field2">
+        <label>Price *</label>
+        <input type="text" id="fPrice" placeholder="₹8,500"/>
+      </div>
+      <div class="form-field2">
+        <label>Stock / Code</label>
+        <input type="text" id="fCode" placeholder="SC-001"/>
+      </div>
+    </div>
+    <div class="form-row2">
+      <div class="form-field2">
+        <label>Category *</label>
+        <select id="fCat">
+          <option value="kanjivaram">Kanjivaram Silk</option>
+          <option value="cotton">Cotton Handloom</option>
+          <option value="bridal">Bridal</option>
+          <option value="festive">Festive Wear</option>
+          <option value="casual">Casual Wear</option>
+          <option value="printed">Printed</option>
+          <option value="salwar">Salwar Suits</option>
+          <option value="banarasi">Banarasi</option>
+          <option value="tussar">Tussar Silk</option>
+          <option value="chiffon">Chiffon / Georgette</option>
+          <option value="linen">Linen</option>
+        </select>
+      </div>
+      <div class="form-field2">
+        <label>Badge</label>
+        <select id="fBadge">
+          <option value="">None</option>
+          <option value="New">New Arrival</option>
+          <option value="Bestseller">Bestseller</option>
+          <option value="Bridal">Bridal</option>
+          <option value="Sale">Sale</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row2">
+      <div class="form-field2">
+        <label>Fabric</label>
+        <input type="text" id="fFabric" placeholder="Pure Silk"/>
+      </div>
+      <div class="form-field2">
+        <label>Colour</label>
+        <input type="text" id="fColour" placeholder="Crimson Red"/>
+      </div>
+    </div>
+    <div class="form-field2">
+      <label>Description</label>
+      <textarea id="fDesc" rows="3" placeholder="Describe the saree — its weave, occasion, special features…"></textarea>
+    </div>
+    <div class="add-modal-btns">
+      <button class="btn-cancel2" onclick="closeAddModal()">Cancel</button>
+      <button class="btn-save" onclick="saveSaree()">Save to Collection</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── FAB ── -->
+<div class="fab">
+  <div class="fab-label">Add Saree</div>
+  <button class="fab-main" onclick="openAddModal()" title="Add new saree">+</button>
+  <a class="fab-wa" href="https://wa.me/919999999999?text=Hi%20Sakthi%20Clothing!" target="_blank" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   SAKTHI CLOTHING — SAREE GALLERY ENGINE
+   Handles 500+ sarees with pagination, filters,
+   live upload, lightbox & WhatsApp enquiry.
+══════════════════════════════════════════════ */
+
+const PAGE_SIZE = 40; // sarees per page — change to 24, 32, 48 as you like
+const WA_NUM   = '919999999999'; // ← your WhatsApp number
+
+/* ──────────────────────────────────────────────
+   SAREE DATABASE
+   Add all your sarees here.
+   "img" = path to your photo file, e.g. "sarees/001.jpg"
+   Leave img blank ("") to show a placeholder until you add the photo.
+──────────────────────────────────────────────── */
+let SAREES = [
+  // ── KANJIVARAM SILK ──────────────────────────────
+  { id:'SC001', img:'sarees/001.jpg', name:'Crimson Kanjivaram', sub:'Pure Silk · Zari Border', price:'₹12,500', category:'kanjivaram', badge:'Bestseller', fabric:'Pure Silk', colour:'Crimson', desc:'Rich crimson Kanjivaram silk with a heavy gold zari border and traditional motifs. A true heirloom piece.' },
+  { id:'SC002', img:'sarees/002.jpg', name:'Heritage Gold Silk', sub:'Kanjivaram · Temple Motif', price:'₹14,200', category:'kanjivaram', badge:'Bridal', fabric:'Pure Silk', colour:'Gold', desc:'Heritage gold Kanjivaram with intricate temple motifs woven in contrast zari throughout the body and pallu.' },
+  { id:'SC003', img:'sarees/003.jpg', name:'Mango Yellow Kanchi', sub:'Kanjivaram · Festive', price:'₹9,500', category:'kanjivaram', badge:'', fabric:'Pure Silk', colour:'Mango Yellow', desc:'Vibrant mango yellow Kanjivaram with contrast navy border. A festive favourite for Pongal and weddings.' },
+  { id:'SC004', img:'sarees/004.jpg', name:'Green Silk Classic', sub:'Kanjivaram · Contrast Border', price:'₹11,000', category:'kanjivaram', badge:'Bestseller', fabric:'Pure Silk', colour:'Bottle Green', desc:'Bottle green Kanjivaram with contrast red and gold zari border. A timeless classic worn by generations.' },
+  { id:'SC005', img:'sarees/005.jpg', name:'Navy Kanchi Stripe', sub:'Kanjivaram · Striped', price:'₹10,500', category:'kanjivaram', badge:'', fabric:'Pure Silk', colour:'Navy', desc:'Deep navy Kanjivaram with contrast gold stripe border and coin motifs. A power-dressing classic.' },
+  { id:'SC006', img:'sarees/006.jpg', name:'Saffron Temple Silk', sub:'Kanjivaram · Puja Wear', price:'₹8,000', category:'kanjivaram', badge:'', fabric:'Pure Silk', colour:'Saffron', desc:'Sacred saffron Kanjivaram traditionally worn during puja and religious ceremonies. Pure zari border.' },
+  { id:'SC007', img:'sarees/007.jpg', name:'Sea Green Kanchi', sub:'Kanjivaram · Fresh Tones', price:'₹9,800', category:'kanjivaram', badge:'New', fabric:'Pure Silk', colour:'Sea Green', desc:'Sea green Kanjivaram with coral contrast border. Fresh, feminine, and perfect for festive occasions.' },
+  { id:'SC008', img:'sarees/008.jpg', name:'Peacock Kanchi', sub:'Kanjivaram · Peacock Motif', price:'₹13,500', category:'kanjivaram', badge:'', fabric:'Pure Silk', colour:'Teal Blue', desc:'Kanjivaram saree with intricate peacock motifs woven throughout the body and pallu in contrast thread.' },
+  { id:'SC009', img:'sarees/009.jpg', name:'Royal Purple Silk', sub:'Kanjivaram · Premium', price:'₹15,000', category:'kanjivaram', badge:'Bridal', fabric:'Pure Silk', colour:'Royal Purple', desc:'Regal royal purple Kanjivaram with antique gold zari. A statement piece for special celebrations.' },
+  { id:'SC010', img:'sarees/010.jpg', name:'Pastel Pink Kanchi', sub:'Kanjivaram · Soft Tones', price:'₹10,200', category:'kanjivaram', badge:'New', fabric:'Pure Silk', colour:'Pastel Pink', desc:'Soft pastel pink Kanjivaram with delicate floral zari motifs. Elegant choice for reception wear.' },
+
+  // ── COTTON HANDLOOM ──────────────────────────────
+  { id:'SC011', img:'sarees/011.jpg', name:'Rose Petal Cotton', sub:'Handloom · Daily Wear', price:'₹1,800', category:'cotton', badge:'New', fabric:'Handloom Cotton', colour:'Rose Pink', desc:'Soft handloom cotton in delicate rose petal tones. Breathable and perfect for everyday wear.' },
+  { id:'SC012', img:'sarees/012.jpg', name:'Peacock Blue Cotton', sub:'Handloom · Casual', price:'₹1,600', category:'cotton', badge:'', fabric:'Handloom Cotton', colour:'Peacock Blue', desc:'Peacock blue handloom cotton with a simple striped border. Comfortable, stylish, all-day wear.' },
+  { id:'SC013', img:'sarees/013.jpg', name:'Cotton Ikkat Weave', sub:'Ikkat · Handloom', price:'₹2,600', category:'cotton', badge:'', fabric:'Ikkat Cotton', colour:'Multi', desc:'Double ikkat handloom cotton with geometric patterns. A collector\'s piece of Indian craft.' },
+  { id:'SC014', img:'sarees/014.jpg', name:'Sky Blue Handloom', sub:'Cotton · Casual', price:'₹1,500', category:'cotton', badge:'', fabric:'Handloom Cotton', colour:'Sky Blue', desc:'Airy sky blue handloom cotton for daily comfort and effortless elegance.' },
+  { id:'SC015', img:'sarees/015.jpg', name:'Pink Cotton Linen', sub:'Cotton-Linen · Casual', price:'₹1,700', category:'cotton', badge:'', fabric:'Cotton-Linen', colour:'Pink', desc:'Pink cotton-linen blend saree with contrast border. A summer essential.' },
+  { id:'SC016', img:'sarees/016.jpg', name:'Multicolour Ikat', sub:'Ikat · Handloom', price:'₹3,000', category:'cotton', badge:'Bestseller', fabric:'Ikat Cotton', colour:'Multi', desc:'Multicolour double ikat handloom cotton. Each piece is unique — a wearable work of art.' },
+  { id:'SC017', img:'sarees/017.jpg', name:'Earthy Block Print', sub:'Block Print · Cotton', price:'₹1,400', category:'cotton', badge:'', fabric:'Cotton', colour:'Earthy Tones', desc:'Hand block printed cotton saree in earthy tones. Artisan-made, sustainably sourced.' },
+  { id:'SC018', img:'sarees/018.jpg', name:'White Jamdani', sub:'Jamdani · Premium Cotton', price:'₹3,800', category:'cotton', badge:'New', fabric:'Jamdani Cotton', colour:'White', desc:'Exquisite Jamdani cotton with fine muslin weave and delicate floral patterns.' },
+  { id:'SC019', img:'sarees/019.jpg', name:'Mustard Handloom', sub:'Cotton · Striped', price:'₹1,900', category:'cotton', badge:'', fabric:'Handloom Cotton', colour:'Mustard', desc:'Warm mustard handloom cotton with contrast white stripe border. Bright and breezy.' },
+  { id:'SC020', img:'sarees/020.jpg', name:'Indigo Resist Print', sub:'Resist Print · Cotton', price:'₹2,200', category:'cotton', badge:'', fabric:'Cotton', colour:'Indigo', desc:'Traditional indigo resist print cotton saree. Ancient craft, modern elegance.' },
+
+  // ── BRIDAL ───────────────────────────────────────
+  { id:'SC021', img:'sarees/021.jpg', name:'Ivory Bridal Silk', sub:'Wedding Collection', price:'₹18,000', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Ivory', desc:'Ivory bridal silk saree with heavy embellishment and intricate zari. A timeless piece for your wedding day.' },
+  { id:'SC022', img:'sarees/022.jpg', name:'Bridal Ruby Red', sub:'Bridal · Heavy Work', price:'₹22,000', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Ruby Red', desc:'Ruby red bridal silk with gold and silver zari weave. Includes heavy pallu and custom blouse.' },
+  { id:'SC023', img:'sarees/023.jpg', name:'Dark Maroon Bridal', sub:'Bridal · Zari Work', price:'₹19,500', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Dark Maroon', desc:'Dark maroon bridal silk with elaborate zari weave and stone embellishments throughout.' },
+  { id:'SC024', img:'sarees/024.jpg', name:'Bridal Champagne', sub:'Bridal · Light Tone', price:'₹16,000', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Champagne', desc:'Champagne bridal silk with rose gold zari. For the modern bride who loves understated grace.' },
+  { id:'SC025', img:'sarees/025.jpg', name:'Bridal Beige Gold', sub:'Bridal · Muted Luxury', price:'₹20,000', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Beige Gold', desc:'Warm beige bridal silk with heavy gold zari. Timeless, refined, and deeply luxurious.' },
+  { id:'SC026', img:'sarees/026.jpg', name:'Deep Teal Bridal', sub:'Bridal · Unique Choice', price:'₹17,500', category:'bridal', badge:'Bridal', fabric:'Pure Silk', colour:'Deep Teal', desc:'Striking deep teal bridal silk — a refreshing break from traditional red, with full zari work.' },
+  { id:'SC027', img:'sarees/027.jpg', name:'Blush Pink Bridal', sub:'Bridal · Reception', price:'₹15,000', category:'bridal', badge:'New', fabric:'Pure Silk', colour:'Blush Pink', desc:'Soft blush pink bridal silk, ideal for reception ceremonies. Delicate embroidery on pallu.' },
+
+  // ── FESTIVE ──────────────────────────────────────
+  { id:'SC028', img:'sarees/028.jpg', name:'Emerald Festive', sub:'Festive · Silk Blend', price:'₹6,800', category:'festive', badge:'', fabric:'Silk Blend', colour:'Emerald', desc:'Deep emerald silk blend saree for festive occasions. Comes with a matching blouse piece.' },
+  { id:'SC029', img:'sarees/029.jpg', name:'Royal Blue Festive', sub:'Silk Blend · Gold Border', price:'₹5,500', category:'festive', badge:'', fabric:'Silk Blend', colour:'Royal Blue', desc:'Royal blue silk blend with gold border embroidery. A standout choice for Diwali and Puja.' },
+  { id:'SC030', img:'sarees/030.jpg', name:'Golden Tissue Silk', sub:'Festive · Tissue Weave', price:'₹7,200', category:'festive', badge:'', fabric:'Tissue Silk', colour:'Gold', desc:'Lustrous tissue silk in gold, catching every ray of light at festive gatherings.' },
+  { id:'SC031', img:'sarees/031.jpg', name:'Peach Organza', sub:'Organza · Evening Wear', price:'₹4,800', category:'festive', badge:'', fabric:'Organza', colour:'Peach', desc:'Sheer peach organza with silver border embroidery. Light and breezy for evening events.' },
+  { id:'SC032', img:'sarees/032.jpg', name:'Navratri Special', sub:'Festive · Bright', price:'₹3,800', category:'festive', badge:'New', fabric:'Silk Blend', colour:'Multi', desc:'Vibrant festive saree perfect for Navratri. Bright colours with mirror work accents.' },
+  { id:'SC033', img:'sarees/033.jpg', name:'Zari Tissue Festive', sub:'Tissue · Full Zari', price:'₹6,200', category:'festive', badge:'', fabric:'Tissue Silk', colour:'Silver', desc:'Tissue saree with all-over zari weave. Shimmering choice for receptions and grand events.' },
+  { id:'SC034', img:'sarees/034.jpg', name:'Banarasi Brocade', sub:'Festive · Banarasi', price:'₹8,800', category:'festive', badge:'Bestseller', fabric:'Banarasi Silk', colour:'Red & Gold', desc:'Classic Banarasi silk with floral brocade weave. Handcrafted by weavers of Varanasi.' },
+
+  // ── CASUAL ───────────────────────────────────────
+  { id:'SC035', img:'sarees/035.jpg', name:'Pastel Lavender', sub:'Casual · Georgette', price:'₹2,800', category:'casual', badge:'New', fabric:'Georgette', colour:'Lavender', desc:'Soft pastel lavender georgette saree with minimal embroidery. Effortless and elegant.' },
+  { id:'SC036', img:'sarees/036.jpg', name:'Tussar Silk Natural', sub:'Tussar · Earth Tones', price:'₹4,200', category:'casual', badge:'', fabric:'Tussar Silk', colour:'Natural', desc:'Natural tussar silk in warm earth tones. A sustainable choice with earthy elegance.' },
+  { id:'SC037', img:'sarees/037.jpg', name:'Purple Mysore Silk', sub:'Mysore Silk · Casual', price:'₹5,000', category:'casual', badge:'', fabric:'Mysore Silk', colour:'Purple', desc:'Smooth Mysore silk in regal purple with a simple gold border. Understated luxury for everyday.' },
+  { id:'SC038', img:'sarees/038.jpg', name:'Off-White Linen', sub:'Linen · Minimal', price:'₹2,100', category:'casual', badge:'', fabric:'Linen', colour:'Off-White', desc:'Crisp off-white linen saree with subtle self-border. Minimal, modern, and breathable.' },
+
+  // ── PRINTED ──────────────────────────────────────
+  { id:'SC039', img:'sarees/039.jpg', name:'Floral Chiffon Print', sub:'Printed · Summer', price:'₹2,200', category:'printed', badge:'New', fabric:'Chiffon', colour:'Multi Floral', desc:'Lightweight chiffon with a delicate floral print. Ideal for casual gatherings and day outings.' },
+  { id:'SC040', img:'sarees/040.jpg', name:'Digital Abstract', sub:'Printed · Modern', price:'₹2,000', category:'printed', badge:'', fabric:'Georgette', colour:'Abstract', desc:'Bold abstract digital print on georgette. A contemporary choice for the modern woman.' },
+  { id:'SC041', img:'sarees/041.jpg', name:'Kalamkari Art Saree', sub:'Kalamkari · Heritage', price:'₹3,400', category:'printed', badge:'New', fabric:'Cotton', colour:'Natural', desc:'Traditional Kalamkari print featuring mythological motifs hand-painted on cotton.' },
+  { id:'SC042', img:'sarees/042.jpg', name:'Bandhani Print', sub:'Bandhani · Rajasthani', price:'₹2,900', category:'printed', badge:'', fabric:'Cotton', colour:'Multi', desc:'Traditional Bandhani tie-dye cotton from Rajasthan. Colourful and culturally rich.' },
+
+  // ── SALWAR SUITS ─────────────────────────────────
+  { id:'SC043', img:'sarees/043.jpg', name:'Salwar Anarkali Set', sub:'Salwar · Embroidered', price:'₹3,200', category:'salwar', badge:'New', fabric:'Georgette', colour:'Ivory Gold', desc:'Embroidered Anarkali salwar suit in ivory and gold. Three-piece set with dupatta.' },
+  { id:'SC044', img:'sarees/044.jpg', name:'Printed Palazzo Set', sub:'Salwar · Printed Palazzo', price:'₹2,400', category:'salwar', badge:'', fabric:'Georgette', colour:'Multi', desc:'Palazzo-style salwar with matching printed top and dupatta. Modern and comfortable.' },
+  { id:'SC045', img:'sarees/045.jpg', name:'Classic Churidar Set', sub:'Salwar · Classic', price:'₹1,800', category:'salwar', badge:'', fabric:'Cotton Blend', colour:'Pastels', desc:'Classic churidar salwar suit in soft cotton blend. Simple, elegant, easy to wear daily.' },
+  { id:'SC046', img:'sarees/046.jpg', name:'Casual Kurti Set', sub:'Salwar · Casual', price:'₹1,600', category:'salwar', badge:'', fabric:'Cotton', colour:'Multi', desc:'Casual straight-cut kurti with matching palazzos. Everyday comfort for every occasion.' },
+
+  // ── BANARASI ─────────────────────────────────────
+  { id:'SC047', img:'sarees/047.jpg', name:'Classic Banarasi Silk', sub:'Banarasi · Floral Brocade', price:'₹9,500', category:'banarasi', badge:'Bestseller', fabric:'Banarasi Silk', colour:'Red', desc:'Classic Banarasi silk with floral brocade weave. Handcrafted by the weavers of Varanasi.' },
+  { id:'SC048', img:'sarees/048.jpg', name:'Banarasi Georgette', sub:'Banarasi · Light Weight', price:'₹5,800', category:'banarasi', badge:'New', fabric:'Banarasi Georgette', colour:'Mint Green', desc:'Lightweight Banarasi georgette with subtle brocade patterns. Modern and versatile.' },
+
+  // ── TUSSAR SILK ──────────────────────────────────
+  { id:'SC049', img:'sarees/049.jpg', name:'Natural Tussar Silk', sub:'Tussar · Raw Silk', price:'₹4,500', category:'tussar', badge:'', fabric:'Tussar Silk', colour:'Natural', desc:'Raw natural tussar silk with kantha embroidery. Earthy, elegant, eco-conscious.' },
+  { id:'SC050', img:'sarees/050.jpg', name:'Printed Tussar', sub:'Tussar · Block Print', price:'₹3,800', category:'tussar', badge:'New', fabric:'Tussar Silk', colour:'Multi', desc:'Tussar silk with hand block prints in natural dyes. Unique artisan craft.' },
+
+  // ── CHIFFON / GEORGETTE ──────────────────────────
+  { id:'SC051', img:'sarees/051.jpg', name:'Chiffon Floral', sub:'Chiffon · Casual', price:'₹1,900', category:'chiffon', badge:'', fabric:'Chiffon', colour:'Pink Floral', desc:'Light and floaty chiffon with printed florals. Easy to drape and carry all day.' },
+  { id:'SC052', img:'sarees/052.jpg', name:'Georgette Embroidered', sub:'Georgette · Party Wear', price:'₹3,500', category:'chiffon', badge:'New', fabric:'Georgette', colour:'Wine', desc:'Wine georgette with delicate thread embroidery on pallu. Perfect for parties and events.' },
+
+  // ── LINEN ────────────────────────────────────────
+  { id:'SC053', img:'sarees/053.jpg', name:'Pure Linen Minimal', sub:'Linen · Office Wear', price:'₹2,400', category:'linen', badge:'', fabric:'Pure Linen', colour:'Off-White', desc:'Crisp pure linen saree in off-white with a woven border. Ideal for office wear.' },
+  { id:'SC054', img:'sarees/054.jpg', name:'Linen Stripe Weave', sub:'Linen · Striped', price:'₹2,800', category:'linen', badge:'New', fabric:'Linen', colour:'Blue Stripe', desc:'Blue and white striped linen saree with a clean, contemporary look.' },
+
+  // ── PLACEHOLDERS (055–100 — ready for your photos) ──
+  ...Array.from({length:46}, (_,i) => {
+    const n = String(i+55).padStart(3,'0');
+    const cats = ['kanjivaram','cotton','bridal','festive','casual','printed','salwar','banarasi','tussar','chiffon','linen'];
+    const cat = cats[i % cats.length];
+    const prices = ['₹1,800','₹2,400','₹3,200','₹4,500','₹6,000','₹8,500','₹11,000','₹14,000'];
+    const price = prices[i % prices.length];
+    return { id:`SC${n}`, img:`sarees/${n}.jpg`, name:`Saree #${n}`, sub:`${cat.charAt(0).toUpperCase()+cat.slice(1)} · Collection`, price, category:cat, badge:'', fabric:'', colour:'', desc:`Saree #${n} — Add your description here when you upload the photo.` };
+  }),
+
+  // ── ADD MORE SAREES BELOW UP TO 500+ ───────────────
+  // Copy this format:
+  // { id:'SC101', img:'sarees/101.jpg', name:'Saree Name', sub:'Type · Detail', price:'₹X,XXX', category:'kanjivaram', badge:'', fabric:'Pure Silk', colour:'Red', desc:'Description.' },
+];
+
+/* ══════════════════════════════════════════════
+   STATE & ENGINE
+══════════════════════════════════════════════ */
+let currentCat = 'all';
+let currentPage = 1;
+let filteredSarees = [];
+let currentView = 4;
+let lbIdx = 0;
+let uploadedPhotos = {}; // stores base64 of locally uploaded photos
+
+function parsePrice(p){ return parseInt((p||'').replace(/[^\d]/g,''))||0; }
+
+function getFiltered(){
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  const sort = document.getElementById('sortSel').value;
+  const minP = parseFloat(document.getElementById('priceMin').value)||0;
+  const maxP = parseFloat(document.getElementById('priceMax').value)||Infinity;
+  const chkNew = document.getElementById('chkNew').checked;
+  const chkBest = document.getElementById('chkBest').checked;
+  const chkBridal = document.getElementById('chkBridal').checked;
+
+  let d = SAREES.filter(s => {
+    if(currentCat !== 'all' && s.category !== currentCat) return false;
+    if(q && !(s.name+s.sub+s.desc+s.colour+s.fabric).toLowerCase().includes(q)) return false;
+    const p = parsePrice(s.price);
+    if(p < minP || p > maxP) return false;
+    if(chkNew && s.badge !== 'New') return false;
+    if(chkBest && s.badge !== 'Bestseller') return false;
+    if(chkBridal && s.badge !== 'Bridal') return false;
+    return true;
+  });
+
+  if(sort === 'price-asc') d.sort((a,b)=>parsePrice(a.price)-parsePrice(b.price));
+  else if(sort === 'price-desc') d.sort((a,b)=>parsePrice(b.price)-parsePrice(a.price));
+  else if(sort === 'name-asc') d.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort === 'name-desc') d.sort((a,b)=>b.name.localeCompare(a.name));
+  else if(sort === 'newest') d = [...d].reverse();
+  return d;
+}
+
+function setCat(cat, el){
+  currentCat = cat;
+  currentPage = 1;
+  document.querySelectorAll('.cat-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  applyAll();
+}
+
+function applyAll(){ currentPage = 1; render(); }
+function clearAll(){
+  currentCat = 'all';
+  currentPage = 1;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('sortSel').value = 'default';
+  document.getElementById('priceMin').value = '';
+  document.getElementById('priceMax').value = '';
+  document.getElementById('chkNew').checked = false;
+  document.getElementById('chkBest').checked = false;
+  document.getElementById('chkBridal').checked = false;
+  document.querySelectorAll('.cat-item').forEach(i=>i.classList.remove('active'));
+  document.querySelector('[data-cat="all"]').classList.add('active');
+  render();
+}
+
+function render(){
+  filteredSarees = getFiltered();
+  const total = filteredSarees.length;
+  const pages = Math.ceil(total / PAGE_SIZE);
+  const start = (currentPage-1)*PAGE_SIZE;
+  const pageItems = filteredSarees.slice(start, start+PAGE_SIZE);
+
+  // counts
+  document.getElementById('topCount').textContent = Math.min(start+PAGE_SIZE, total);
+  document.getElementById('topTotal').textContent = total;
+  document.getElementById('statTotal').textContent = SAREES.length;
+  document.getElementById('statFiltered').textContent = total;
+  document.getElementById('statPages').textContent = pages;
+
+  // category badges
+  const cats = ['all','kanjivaram','cotton','bridal','festive','casual','printed','salwar','banarasi','tussar','chiffon','linen'];
+  cats.forEach(c => {
+    const el = document.getElementById('cnt-'+c);
+    if(el) el.textContent = c === 'all' ? SAREES.length : SAREES.filter(s=>s.category===c).length;
+  });
+
+  // active filter tags
+  const afEl = document.getElementById('activeFilters');
+  const tags = [];
+  if(currentCat !== 'all') tags.push({label:'Category: '+currentCat, clear:()=>{setCat('all',document.querySelector('[data-cat="all"]'));}});
+  const q = document.getElementById('searchInput').value;
+  if(q) tags.push({label:'Search: "'+q+'"', clear:()=>{document.getElementById('searchInput').value='';applyAll();}});
+  const mn = document.getElementById('priceMin').value, mx = document.getElementById('priceMax').value;
+  if(mn||mx) tags.push({label:'Price: ₹'+(mn||'0')+' – ₹'+(mx||'∞'), clear:()=>{document.getElementById('priceMin').value='';document.getElementById('priceMax').value='';applyAll();}});
+  if(document.getElementById('chkNew').checked) tags.push({label:'New Arrivals', clear:()=>{document.getElementById('chkNew').checked=false;applyAll();}});
+  if(document.getElementById('chkBest').checked) tags.push({label:'Bestsellers', clear:()=>{document.getElementById('chkBest').checked=false;applyAll();}});
+  if(document.getElementById('chkBridal').checked) tags.push({label:'Bridal', clear:()=>{document.getElementById('chkBridal').checked=false;applyAll();}});
+  afEl.innerHTML = tags.map((t,i)=>`<span class="active-filter-tag">${t.label}<button onclick="activeFilterClear(${i})">✕</button></span>`).join('');
+  window._afClears = tags.map(t=>t.clear);
+
+  // grid
+  const grid = document.getElementById('galleryGrid');
+  if(total === 0){
+    grid.innerHTML = '';
+    document.getElementById('emptyState').style.display = 'block';
+    document.getElementById('paginationWrap').style.display = 'none';
+    return;
+  }
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('paginationWrap').style.display = 'block';
+
+  grid.innerHTML = pageItems.map((s,i)=>buildCard(s, start+i)).join('');
+
+  // load bar
+  const pct = Math.round(((start+pageItems.length)/total)*100);
+  document.getElementById('loadBarFill').style.width = pct+'%';
+  document.getElementById('loadInfo').textContent = 'Showing '+(start+1)+'–'+(start+pageItems.length)+' of '+total+' sarees';
+
+  // pagination
+  renderPagination(pages);
+}
+
+function activeFilterClear(i){ window._afClears[i](); }
+
+function buildCard(s, idx){
+  const imgSrc = uploadedPhotos[s.id] || s.img;
+  const badge = s.badge ? `<div class="g-card-badge ${s.badge==='Bestseller'?'gold':s.badge==='New'?'new':''}">${s.badge}</div>` : '';
+  const imgOrPh = imgSrc
+    ? `<img src="${imgSrc}" alt="${s.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+       <div class="g-card-placeholder" style="display:none"><div class="g-card-ph-num">${s.id}</div><div class="g-card-ph-name">${s.name}</div></div>`
+    : `<div class="g-card-placeholder"><div class="g-card-ph-num">${s.id}</div><div class="g-card-ph-name">${s.name}</div></div>`;
+  return `<div class="g-card" onclick="openLb(${idx})">
+    ${imgOrPh}${badge}
+    <div class="g-card-overlay">
+      <div class="g-card-name">${s.name}</div>
+      <div class="g-card-price">${s.price}</div>
+      <div class="g-card-actions">
+        <button class="g-act-btn g-act-view" onclick="event.stopPropagation();openLb(${idx})">View</button>
+        <button class="g-act-btn g-act-wa" onclick="event.stopPropagation();waEnquire('${s.name}','${s.price}')">WhatsApp</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPagination(pages){
+  const pg = document.getElementById('pagination');
+  if(pages <= 1){ pg.innerHTML = ''; return; }
+  let html = '';
+  html += `<button class="page-btn wide ${currentPage===1?'disabled':''}" onclick="goPage(${currentPage-1})">‹ Prev</button>`;
+  const range = [];
+  for(let i=1;i<=pages;i++){
+    if(i===1||i===pages||Math.abs(i-currentPage)<=2) range.push(i);
+    else if(range[range.length-1]!=='…') range.push('…');
+  }
+  range.forEach(r=>{
+    if(r==='…') html += `<span class="page-dots">…</span>`;
+    else html += `<button class="page-btn ${r===currentPage?'active':''}" onclick="goPage(${r})">${r}</button>`;
+  });
+  html += `<button class="page-btn wide ${currentPage===pages?'disabled':''}" onclick="goPage(${currentPage+1})">Next ›</button>`;
+  pg.innerHTML = html;
+}
+
+function goPage(p){
+  filteredSarees = getFiltered();
+  const pages = Math.ceil(filteredSarees.length / PAGE_SIZE);
+  if(p<1||p>pages) return;
+  currentPage = p;
+  render();
+  document.querySelector('.main').scrollIntoView({behavior:'smooth'});
+}
+
+function setView(v, btn){
+  currentView = v;
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const g = document.getElementById('galleryGrid');
+  g.className = 'gallery-grid view-'+v;
+}
+
+/* ── LIGHTBOX ── */
+function openLb(idx){
+  lbIdx = idx;
+  renderLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function renderLb(){
+  const s = filteredSarees[lbIdx];
+  if(!s) return;
+  const imgSrc = uploadedPhotos[s.id] || s.img;
+  const imgCol = document.getElementById('lbImgCol');
+  if(imgSrc){
+    imgCol.innerHTML = `<img src="${imgSrc}" alt="${s.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="lb-img-placeholder" style="display:none"><span style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:rgba(212,175,55,.3);font-style:italic;">${s.name}</span></div>`;
+  } else {
+    imgCol.innerHTML = `<div class="lb-img-placeholder"><span style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:rgba(212,175,55,.3);font-style:italic;">${s.name}</span></div>`;
+  }
+  document.getElementById('lbId').textContent = s.id;
+  document.getElementById('lbName').textContent = s.name;
+  document.getElementById('lbSub').textContent = s.sub;
+  document.getElementById('lbPrice').textContent = s.price;
+  document.getElementById('lbDesc').textContent = s.desc;
+  document.getElementById('lbMeta').innerHTML = [
+    s.fabric ? `<div class="lb-meta-row"><span class="lb-meta-label">Fabric</span><span class="lb-meta-val">${s.fabric}</span></div>` : '',
+    s.colour ? `<div class="lb-meta-row"><span class="lb-meta-label">Colour</span><span class="lb-meta-val">${s.colour}</span></div>` : '',
+    s.category ? `<div class="lb-meta-row"><span class="lb-meta-label">Category</span><span class="lb-meta-val">${s.category}</span></div>` : '',
+  ].join('');
+  document.getElementById('lbCounter').textContent = (lbIdx+1)+' / '+filteredSarees.length;
+  document.getElementById('lbWaBtn').onclick = ()=>waEnquire(s.name, s.price);
+}
+function lbNav(dir){ lbIdx=(lbIdx+dir+filteredSarees.length)%filteredSarees.length; renderLb(); }
+function closeLb(){ document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+function lbOutside(e){ if(e.target===document.getElementById('lb')) closeLb(); }
+
+/* ── UPLOAD (sidebar multi-upload) ── */
+function handleDragOver(e){ e.preventDefault(); document.getElementById('uploadZone').classList.add('drag-over'); }
+function handleDragLeave(){ document.getElementById('uploadZone').classList.remove('drag-over'); }
+function handleDrop(e){ e.preventDefault(); handleDragLeave(); handleFiles(e.dataTransfer.files); }
+
+function handleFiles(files){
+  if(!files||!files.length) return;
+  const arr = Array.from(files);
+  const prog = document.getElementById('uploadProgress');
+  const fill = document.getElementById('uploadFill');
+  const txt = document.getElementById('uploadText');
+  prog.style.display = 'block';
+  let done = 0;
+  arr.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const b64 = e.target.result;
+      // Try to match by filename number pattern
+      const match = file.name.match(/(\d{1,4})/);
+      const num = match ? String(parseInt(match[1])).padStart(3,'0') : null;
+      const id = num ? 'SC'+num : null;
+      // store in uploadedPhotos
+      if(id) uploadedPhotos[id] = b64;
+      // also add to uploaded list UI
+      addToUploadedList(file.name, b64, id);
+      done++;
+      fill.style.width = Math.round((done/arr.length)*100)+'%';
+      txt.textContent = done+' / '+arr.length+' photos loaded';
+      if(done === arr.length){
+        setTimeout(()=>{ prog.style.display='none'; fill.style.width='0%'; }, 2000);
+        render();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function addToUploadedList(name, src, id){
+  const list = document.getElementById('uploadedList');
+  const item = document.createElement('div');
+  item.className = 'uploaded-item';
+  item.innerHTML = `<img src="${src}" alt="${name}"/><span class="uploaded-item-name" title="${name}">${name}</span><button class="uploaded-item-del" onclick="removeUpload('${id}',this)" title="Remove">✕</button>`;
+  list.prepend(item);
+  if(list.children.length > 20) list.lastChild.remove();
+}
+function removeUpload(id, btn){ delete uploadedPhotos[id]; btn.closest('.uploaded-item').remove(); render(); }
+
+/* ── ADD SAREE MODAL ── */
+let editingId = null;
+function openAddModal(sid){
+  editingId = sid || null;
+  const modal = document.getElementById('addModal');
+  document.getElementById('addModalTitle').textContent = sid ? 'Edit Saree' : 'Add New Saree';
+  if(sid){
+    const s = SAREES.find(x=>x.id===sid);
+    if(s){
+      document.getElementById('fImg').value = s.img||'';
+      document.getElementById('fName').value = s.name||'';
+      document.getElementById('fSub').value = s.sub||'';
+      document.getElementById('fPrice').value = s.price||'';
+      document.getElementById('fCode').value = s.id||'';
+      document.getElementById('fCat').value = s.category||'kanjivaram';
+      document.getElementById('fBadge').value = s.badge||'';
+      document.getElementById('fFabric').value = s.fabric||'';
+      document.getElementById('fColour').value = s.colour||'';
+      document.getElementById('fDesc').value = s.desc||'';
+      updatePreview();
+    }
+  } else {
+    document.getElementById('fImg').value = '';
+    document.getElementById('fName').value = '';
+    document.getElementById('fSub').value = '';
+    document.getElementById('fPrice').value = '';
+    document.getElementById('fCode').value = 'SC'+(SAREES.length+1).toString().padStart(3,'0');
+    document.getElementById('fCat').value = 'kanjivaram';
+    document.getElementById('fBadge').value = '';
+    document.getElementById('fFabric').value = '';
+    document.getElementById('fColour').value = '';
+    document.getElementById('fDesc').value = '';
+    document.getElementById('previewImg').style.display = 'none';
+    document.getElementById('previewPlaceholder').style.display = 'block';
+  }
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAddModal(){ document.getElementById('addModal').classList.remove('open'); document.body.style.overflow=''; }
+function closeAddOutside(e){ if(e.target===document.getElementById('addModal')) closeAddModal(); }
+
+function updatePreview(){
+  const src = document.getElementById('fImg').value;
+  const img = document.getElementById('previewImg');
+  const ph = document.getElementById('previewPlaceholder');
+  if(src){ img.src=src; img.style.display='block'; ph.style.display='none'; }
+  else { img.style.display='none'; ph.style.display='block'; }
+}
+
+function handleSingleUpload(input){
+  if(!input.files||!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const b64 = e.target.result;
+    document.getElementById('fImg').value = b64;
+    document.getElementById('previewImg').src = b64;
+    document.getElementById('previewImg').style.display = 'block';
+    document.getElementById('previewPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function saveSaree(){
+  const name = document.getElementById('fName').value.trim();
+  const price = document.getElementById('fPrice').value.trim();
+  if(!name||!price){ alert('Please fill in at least Name and Price.'); return; }
+  const saree = {
+    id: document.getElementById('fCode').value.trim() || 'SC'+(SAREES.length+1).toString().padStart(3,'0'),
+    img: document.getElementById('fImg').value.trim(),
+    name,
+    sub: document.getElementById('fSub').value.trim(),
+    price,
+    category: document.getElementById('fCat').value,
+    badge: document.getElementById('fBadge').value,
+    fabric: document.getElementById('fFabric').value.trim(),
+    colour: document.getElementById('fColour').value.trim(),
+    desc: document.getElementById('fDesc').value.trim(),
+  };
+  // if img is base64, store separately
+  if(saree.img && saree.img.startsWith('data:')){
+    uploadedPhotos[saree.id] = saree.img;
+    saree.img = '';
+  }
+  if(editingId){
+    const idx = SAREES.findIndex(s=>s.id===editingId);
+    if(idx>=0) SAREES[idx] = saree;
+  } else {
+    SAREES.push(saree);
+  }
+  closeAddModal();
+  render();
+}
+
+/* ── WHATSAPP ENQUIRY ── */
+function waEnquire(name, price){
+  const msg = encodeURIComponent('Hi Sakthi Clothing! I am interested in the '+name+' ('+price+'). Please share more details and availability.');
+  window.open('https://wa.me/'+WA_NUM+'?text='+msg, '_blank');
+}
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown', e => {
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key==='ArrowRight') lbNav(1);
+  if(e.key==='ArrowLeft') lbNav(-1);
+  if(e.key==='Escape') closeLb();
+});
+
+/* ── INIT ── */
+window.addEventListener('DOMContentLoaded', ()=>{ render(); });
+</script>
+</body>
+</html>
